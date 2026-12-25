@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import Ripples from "./components/Ripples";
+import RippleLayout from "./components/RippleLayout";
 import About from "./pages/About";
 import Home from "./pages/Home";
 import WritingPost from "./pages/WritingPost";
@@ -16,12 +16,13 @@ createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/writings" element={<WritingsList />} />
+        <Route element={<RippleLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/writings" element={<WritingsList />} />
+        </Route>
         <Route path="/writings/:slug" element={<WritingPost />} />
       </Routes>
-      <Ripples />
     </BrowserRouter>
   </StrictMode>,
 );
